@@ -1,24 +1,21 @@
 import express from 'express'
-import { checkAuth, isAuthenticated, sendOtp, logout, register, sendResetOtp,  uploadProfilePic, verifyEmail } from '../controllers/authController.js'
+import { checkAuth, isAuthenticated, login, logout, register, resetPassword, sendResetOtp, sendVerifyOtp, uploadProfilePic, verifyEmail } from '../controller/authController.js'
 import protect from '../middleware/authMiddleware.js'
-import { uploadProfileImage } from "../config/multerconfig.js";
+import { uploadProfile } from '../config/multerConfig.js'
 
 const authRouter = express.Router()
 
 authRouter.post('/register', register)
-authRouter.post('/send-otp', sendOtp)
+authRouter.post('/login', login)
 authRouter.post('/logout', logout)
 authRouter.get('/check-auth', protect,checkAuth);
+authRouter.post('/send-verify-otp',sendVerifyOtp);
 authRouter.post('/verify-account', verifyEmail);
 authRouter.post('/is-auth', protect, isAuthenticated);
 authRouter.post('/send-reset-otp', sendResetOtp);
+authRouter.post('/reset-password', resetPassword);
 
-authRouter.post(
-  "/upload-profile",
-  protect,
-  uploadProfileImage.single("profile"),
-  uploadProfilePic
-);
+authRouter.post('/upload-profile', protect, uploadProfile.single('profile'), uploadProfilePic)
 
 
 export default authRouter;

@@ -1,0 +1,34 @@
+# =========================
+# Global Ignore
+# =========================
+
+# Node Modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment Files
+.env
+client/.env
+server/.env
+
+# Build Folders
+build/
+dist/
+client/dist/
+server/dist/
+
+# Logs
+logs
+*.log
+
+# Uploads (if storing locally)
+server/uploads/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
